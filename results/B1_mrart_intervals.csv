@@ -1,0 +1,3 @@
+metric,value,scan_lo95,scan_hi95,cluster_lo95,cluster_hi95,n_subjects,n_scans
+AUROC,0.8967,0.8607,0.9282,0.8632,0.9293,144,327
+AUPRC,0.9357,0.9068,0.9589,0.9118,0.9573,144,327

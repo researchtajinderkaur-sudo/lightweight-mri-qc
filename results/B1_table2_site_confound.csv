@@ -1,0 +1,4 @@
+feature_set,AUROC_perfit_mean,AUROC_perfit_sd,AUPRC_perfit_mean,AUPRC_perfit_sd,AUROC_pooled,AUROC_pooled_lo95,AUROC_pooled_hi95,AUPRC_pooled
+Site identity alone (no image data),0.8478,0.0654,0.4071,0.1133,0.8318,0.7762,0.8824,0.3708
+Image quality metrics,0.8764,0.0682,0.6018,0.1382,0.8851,0.8276,0.9352,0.5981
+Metrics + site,0.9026,0.0614,0.6711,0.1343,0.9115,0.863,0.9525,0.6684

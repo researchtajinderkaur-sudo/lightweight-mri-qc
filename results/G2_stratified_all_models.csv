@@ -1,0 +1,8 @@
+model,n,pooled_auroc,stratified_auroc,strat_lo95,strat_hi95,within_site_pairs,note,single_fit_stratified
+Site identity alone (no image data),790,0.8318,0.5,,,1596,analytic; pooled-OOF fit gives 0.0633 (artifact),0.5
+Image quality metrics,790,0.8851,0.6776,0.5593,0.8065,1596,,1.0
+Metrics + site,790,0.9115,0.6999,0.5884,0.8165,1596,,1.0
+Decision tree (IQM),790,0.8335,0.5846,0.4494,0.7268,1596,,0.9217
+SVM (IQM),790,0.8019,0.5113,0.3895,0.6395,1596,,0.7738
+k-NN (IQM),790,0.7774,0.5395,0.4369,0.6612,1596,,0.8991
+Lightweight CNN (ours),789,0.9166,0.8087,0.6977,0.9085,1589,,

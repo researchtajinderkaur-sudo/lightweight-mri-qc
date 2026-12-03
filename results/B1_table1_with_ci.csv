@@ -1,0 +1,6 @@
+model,n_fits,AUROC_perfit_mean,AUROC_perfit_sd,AUPRC_perfit_mean,AUPRC_perfit_sd,AUPRC_lift_perfit,AUROC_pooled,AUROC_pooled_lo95,AUROC_pooled_hi95,AUPRC_pooled
+Random forest (IQM),50.0,0.8764,0.0682,0.6018,0.1382,9.9,0.8851,0.8291,0.9353,0.5981
+Decision tree (IQM),50.0,0.7595,0.073,0.2924,0.1151,4.81,0.8335,0.7571,0.899,0.5236
+SVM (IQM),50.0,0.8034,0.0757,0.37,0.1181,6.09,0.8019,0.7304,0.868,0.3609
+k-NN (IQM),50.0,0.7508,0.0862,0.4196,0.1262,6.91,0.7774,0.6996,0.8558,0.4579
+Lightweight CNN (ours),,,,,,,0.9166,0.8654,0.9601,0.7065

@@ -1,0 +1,13 @@
+metric,reference,architecture,n_folds,delta_mean,delta_lo95,delta_hi95,spans_zero
+abide_AUROC,LightweightCNN (ours),DenseNet121,15,0.0481,0.0121,0.0813,False
+abide_AUROC,LightweightCNN (ours),EfficientNetB0,15,0.0532,0.0019,0.1007,False
+abide_AUROC,LightweightCNN (ours),MobileNetV3Small,15,0.0103,-0.0286,0.0487,True
+abide_AUROC,LightweightCNN (ours),ResNet50,15,0.0597,0.0266,0.0923,False
+mrart_AUROC,LightweightCNN (ours),DenseNet121,15,0.0332,0.0045,0.0599,False
+mrart_AUROC,LightweightCNN (ours),EfficientNetB0,15,-0.0492,-0.1066,-0.0034,False
+mrart_AUROC,LightweightCNN (ours),MobileNetV3Small,15,-0.0682,-0.1046,-0.0308,False
+mrart_AUROC,LightweightCNN (ours),ResNet50,15,0.0458,0.0148,0.0739,False
+degradation_gap,LightweightCNN (ours),DenseNet121,15,-0.0149,-0.0554,0.0274,True
+degradation_gap,LightweightCNN (ours),EfficientNetB0,15,-0.1024,-0.1841,-0.0306,False
+degradation_gap,LightweightCNN (ours),MobileNetV3Small,15,-0.0785,-0.1268,-0.0257,False
+degradation_gap,LightweightCNN (ours),ResNet50,15,-0.0139,-0.0574,0.0249,True

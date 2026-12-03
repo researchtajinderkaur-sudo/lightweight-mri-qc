@@ -1,0 +1,8 @@
+model,perfit_mean,perfit_sd,n_fits
+Site identity alone (no image data),0.5,0.0,50
+Image quality metrics,0.7389,0.1177,50
+Metrics + site,0.7846,0.1042,50
+Decision tree (IQM),0.5815,0.1024,50
+SVM (IQM),0.6117,0.1332,50
+k-NN (IQM),0.5951,0.1148,50
+Lightweight CNN (ours),0.826,0.0852,50

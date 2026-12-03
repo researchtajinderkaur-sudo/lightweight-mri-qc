@@ -1,0 +1,6 @@
+metric,value,lo95,hi95
+pooled_auroc,0.9166,,
+stratified_auroc_pairweighted,0.8087,0.6983,0.9038
+stratified_auroc_unweighted,0.8133,,
+site_only_stratified_analytic,0.5,,
+within_site_pairs,1589.0,,
