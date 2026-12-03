@@ -5,7 +5,8 @@ structural brain MRI, trained on ABIDE I and evaluated zero-shot on MR-ART.
 
 **Paper:** Kaur T, Cheema SS, Kaur L. Cross-Dataset Structural Brain MRI
 Quality Assessment with a 25,857-Parameter CNN: Capacity Is Not the Limiting
-Factor. *Magnetic Resonance Imaging*. 2026. Accepted.
+Factor. *Magnetic Resonance Imaging*. 2026;110859.
+https://doi.org/10.1016/j.mri.2026.110859
 
 ---
 
@@ -65,21 +66,52 @@ intervals excluding zero.
 ## Repository layout
 
 ```
-code/      analysis scripts, one per reported result (see RESULTS_MAP.md)
-cohort/    subject lists and site assignments
-models/    trained weights
-results/   per-fold predicted probabilities, metrics, figure source data
+code/      slice extraction and the analysis scripts
+cohort/    subject lists, labels, rater notes, acquisition geometry, exclusions
+models/    the trained model (.keras) and its normalisation parameters
+results/   the output of each analysis script
 ```
 
-`RESULTS_MAP.md` maps every table and figure in the paper to the script that
-produced it and the output file it reads. Every reported value derives from
-stored per-fold predictions, so each can be recomputed without retraining.
+## What produced what
 
-## Reproducing
+| script | what it produces in the paper |
+|---|---|
+| `01_extract_slices.py` | the 20 × 128 × 128 input volumes |
+| `G1_site_stratified.py` | within-site AUROC, Table 1 |
+| `G2_stratified_baselines.py` | Table 2 |
+| `G3_stratified_audit.py` | Supplementary Table S4, paired differences |
+| `B1_intervals_and_protocol.py` | Tables 1, 2 and 4 intervals; Table 6 paired differences |
+| `B2_leave_one_site_out_cnn.py` | leave-one-site-out AUROC, Figure 3b |
+| `B3_prevalence_recalibration.py` | Table 5, Supplementary Tables S5 and S6 |
+| `B5_interrater_kappa.py` | inter-rater agreement, kappa 0.21 |
+| `M5_cpu_latency.py` | CPU inference latency |
 
-Scripts read the prediction files in `results/` and recompute metrics; none
-requires a GPU except retraining. Random seed 42 throughout, with repeat *r*
-using `random_state = 42 + r`.
+Each writes its output to `results/` under its own prefix.
+
+## Running the model on a new scan
+
+The model is a full Keras archive, so it loads without any code from this
+repository:
+
+```python
+from tensorflow import keras
+model = keras.models.load_model("models/abide_cnn_v4.keras")
+model.summary()          # 25,857 parameters, 25,633 trainable
+```
+
+Inputs are 20 axial slices per volume, resized to 128 × 128 and normalised as
+specified in `models/abide_cnn_v4_norm.json`. `code/01_extract_slices.py` is
+the procedure used to produce them from NIfTI volumes.
+
+## Reproducing the analyses
+
+The analysis scripts recompute metrics from stored intermediate results; none
+needs a GPU. Random seed 42 throughout, with repeat *r* using
+`random_state = 42 + r`.
+
+Scripts were run in Google Colab and their paths reflect that environment, so
+they will need adjusting to run elsewhere. They are provided as the code that
+produced the reported values rather than as a packaged pipeline.
 
 Analyses reported at submission used TensorFlow 2.20.0 under Python 3.13.15;
 those added in revision used TensorFlow 2.21.0 under Python 3.13.16. Training
@@ -104,10 +136,11 @@ in constructing the labels.
 @article{kaur2026lightweight,
   title   = {Cross-Dataset Structural Brain MRI Quality Assessment with a
              25,857-Parameter CNN: Capacity Is Not the Limiting Factor},
-  author  = {Tajinder Kaur,Sikander Singh Cheema,Lakhwinder Kaur},
+  author  = {Tajinder Kaur, Sikander Singh Cheema and Lakhwinder Kaur},
   journal = {Magnetic Resonance Imaging},
-  year    = {2026},
-  doi     = {10.1016/J.MRI.2026.110859}
+  year    = {2027},
+  volume   = {137},
+  doi     = {10.1016/j.mri.2026.110859}
 }
 ```
 
